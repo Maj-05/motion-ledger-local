@@ -36,4 +36,15 @@ assert.doesNotMatch(compare(left,side({x:{}})),/差值/)
 assert.match(compare(side({'a\n':{}}),side({'a�':{}})),/新增 骨骼/)
 assert.throws(()=>validateImport('{"animations":{"bad":{}}}'),/bones/)
 assert.throws(()=>validateImport(' '.repeat(1048577)),/上限/)
-console.log('logic and comparison passed')
+const {distribution} = require('./ledger')
+const chart = parse({'-1':0,0:1,'.5':1,1:1,2:1,NaN:1,metadata:'hidden'})
+assert.deepEqual(distribution(chart,chart.rows),{
+  end:1,bins:[1,0,0,0,0,1,0,0,0,1],early:1,late:1,invalid:1,fields:1
+})
+assert.deepEqual(distribution(chart,[]).bins,Array(10).fill(0))
+const zero = side({arm:{rotation:{0:1,1:1}}},0)[0]
+assert.equal(distribution(zero,zero.rows).late,1)
+assert.equal(distribution(zero,zero.rows).bins[0],1)
+assert.equal(parse({pre:1,2:3}).unknown,1)
+assert.doesNotMatch(summary(chart),/metadata|hidden/)
+console.log('logic, comparison and distribution passed')

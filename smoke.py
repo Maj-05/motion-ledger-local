@@ -29,6 +29,11 @@ with sync_playwright() as p:
         for i in (1,2,3):
             page.select_option("#sample",index=i)
             assert page.is_visible("#work")
+            if i == 2:
+                assert "负时间 1 · 超时 1 · 非有限 1 · 非数字字段 1" in page.inner_text("#counts")
+                assert page.locator("#bars div").count()==10
+                assert page.locator(".lane button:visible").count()==4
+                assert page.evaluate("document.documentElement.scrollWidth")<=width
         with page.expect_file_chooser() as chooser:
             page.click("#open")
         chooser.value.set_files({"name":"sensitive.json","mimeType":"application/json",
@@ -37,6 +42,9 @@ with sync_playwright() as p:
         page.select_option("#animation","1")
         assert page.locator(".row").count()==2
         page.fill("#filter","ARM")
+        page.select_option("#track","position")
+        assert page.locator(".row").count()==0
+        page.select_option("#track","rotation")
         assert page.locator(".row").count()==1 and not page.locator("img").count()
         page.click(".lane .bad")
         assert "[7,8,9]" in page.inner_text("#detail")
