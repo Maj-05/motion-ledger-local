@@ -1,0 +1,22 @@
+const assert = require('node:assert/strict')
+const {inspectJSON,summary} = require('./ledger')
+const parse = rotation => inspectJSON(JSON.stringify({animations:{test:{
+  animation_length:1,bones:{arm:{rotation,scale:1}}
+}}}))[0]
+const a = parse({'0.50':{pre:[1,2,3],post:'secret'},'.5':9,'-1':2,2:3,'1e999':1})
+assert.equal(a.count,5)
+assert.equal(a.issues.length,4)
+assert.equal(a.unknown,1)
+assert.equal(a.rows[0].frames[1].text,'pre [1,2,3] · post 未解析')
+assert.doesNotMatch(summary(a),/secret|1,2,3/)
+assert.equal(parse([1,2,3]).count,0)
+assert.equal(parse({0:1,1:0}).issues.length,0)
+assert.equal(parse({foo:1}).unknown,1)
+assert.throws(()=>inspectJSON('{}'),/animations/)
+assert.throws(()=>inspectJSON('{'),/JSON/)
+assert.throws(()=>parse({86401:1}),/上限/)
+assert.throws(()=>parse(Array(40000).fill(1)),/上限/)
+assert.throws(()=>parse('大'.repeat(400000)),/上限/)
+assert.throws(()=>parse(Object.fromEntries(Array.from({length:4001},(_,i)=>[i,1]))),/上限/)
+assert.throws(()=>inspectJSON('['.repeat(40)+'0'+']'.repeat(40)),/上限/)
+console.log('logic passed')
