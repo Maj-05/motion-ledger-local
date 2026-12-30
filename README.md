@@ -2,7 +2,7 @@
 
 面向 Blockbench、Minecraft 和 YSM 动画制作的中文离线时间轴预检工具。可在回到编辑器逐帧排查之前，找出值得复核的时间和轨道。
 
-在项目目录用 `python3 -m http.server 8000 --bind 127.0.0.1` 后访问 http://127.0.0.1:8000/ 。网页无需安装依赖。浏览器允许 file URL 时也可尝试直接打开 index.html。先试三个合成示例，或选择一个本地 JSON。切换动画，输入骨骼名过滤，点菱形或用 Tab 和 Enter 选择秒数。重叠标记可通过秒数按钮逐个查看。过滤只影响轨道列表，统计、提示和报告覆盖当前整段动画。
+在项目目录用 `python3 -m http.server 8000 --bind 127.0.0.1` 后访问 http://127.0.0.1:8000/ 。网页无需安装依赖。先试三个合成示例，或选择一个本地 JSON。切换动画，输入骨骼名过滤，点菱形或用 Tab 和 Enter 选择秒数。重叠标记可通过秒数按钮逐个查看。过滤只影响轨道列表，统计、提示和报告覆盖当前整段动画。
 
 ## 读取范围
 
@@ -18,6 +18,6 @@
 
 ## 验证
 
-在项目根目录执行 `node test.js`（Node 18+）。浏览器测试另需 Python 3、Python Playwright 和 PATH 中的 chromium，运行 `python3 smoke.py`。脚本启动临时回环服务，Chromium 加载后切换离线，验证 320、390、1440 像素宽度的导入、切换、过滤、帧详情、错误和导出。所有数据为人工合成。
+CI 在 Ubuntu 和 Windows 上分别使用 Node 22、24 执行逻辑测试。在项目根目录执行 `node test.js`（Node 18+）。浏览器测试另需 Python 3、Python Playwright 和 PATH 中的 chromium，运行 `python3 smoke.py`。脚本启动临时回环服务，Chromium 加载后切换离线，验证 320、390、1440 像素宽度的导入、切换、过滤、帧详情、错误和导出。所有数据为人工合成。
 
 MIT · 见 LICENSE
